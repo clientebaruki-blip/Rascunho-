@@ -75,6 +75,40 @@ html[data-theme=dark]{--bg:#17110c;--t:#f6efe8;--m:#b8a999;--b:#3b2e22;--ol:colo
 .set{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid var(--b);border-radius:14px;padding:13px 14px;margin-top:10px;font-weight:600;font-size:14px;color:var(--t);background:none;width:100%;text-align:left;text-decoration:none;font-family:inherit}
 .set small{color:var(--m);font-weight:500}.set b{color:var(--o);font-size:20px}
 .sw{position:relative;width:48px;height:28px;flex:none}.sw input{opacity:0;position:absolute;inset:0;margin:0;z-index:1;width:100%;height:100%}.sw i{position:absolute;inset:0;background:var(--b);border-radius:20px;transition:.2s}.sw i:before{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}.sw input:checked+i{background:var(--o)}.sw input:checked+i:before{transform:translateX(20px)}
+.row .cl{display:block;font-size:11px;font-weight:700;color:var(--o);margin-bottom:2px}
+.ca{flex:none;display:flex;flex-direction:column;gap:7px;width:106px}
+.pq{display:flex;align-items:center;justify-content:space-between;gap:4px;background:var(--ol);border-radius:12px;padding:3px}
+.pq button{width:28px;height:28px;border-radius:9px;background:var(--bg);color:var(--o);font-size:17px;font-weight:700}
+.row .pq b{display:inline;font-size:14px;min-width:18px;text-align:center}
+.ad{background:var(--o);color:#fff;border-radius:12px;padding:9px 6px;font-size:11.5px;font-weight:700;box-shadow:0 5px 12px rgba(255,106,0,.3)}
+.subs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:2px 0 6px}
+.sb{border:2px solid var(--b);background:var(--bg);color:var(--t);border-radius:14px;padding:11px 6px;font-weight:600;font-size:13px}
+.sb.on{border-color:var(--o);background:var(--ol);color:var(--o)}
+.sb.two{background:var(--o);border-color:var(--o);color:#fff}
+.tgl{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:14px;background:var(--bg);color:var(--t);border:2px solid var(--b);border-radius:14px;padding:12px 14px;font-weight:700;font-size:13px}
+.tgl span{color:var(--o);transition:transform .2s}.tgl:has(+.tbx.open) span{transform:rotate(180deg)}
+.tbx{display:none}.tbx.open{display:block}
+.sec small.op{font-weight:600;color:var(--m);margin-left:6px;font-size:11px}
+.pzt{margin-top:14px;background:var(--ol);border-radius:14px;padding:4px 14px 12px}
+.stp{display:flex;gap:6px;margin-top:12px}.stp span{flex:1;height:6px;border-radius:6px;background:var(--b)}.stp span.on{background:var(--o)}
+.halves{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.hv{position:relative;border:2px solid var(--b);border-radius:14px;padding:10px;background:var(--ol);min-height:88px}
+.hv .tg{display:block;font-size:10px;font-weight:700;letter-spacing:.5px;color:var(--o)}
+.hv b{display:block;font-size:13px;margin-top:4px;padding-right:22px}.hv small{color:var(--m);font-size:11px}
+.hv .ic{position:absolute;right:8px;bottom:6px;font-size:22px}
+.hc{border:2px solid var(--b);border-radius:16px;padding:12px;margin-top:10px}.hc.done{border-color:var(--o)}
+.hh{display:flex;gap:10px;align-items:center}.hh small{display:block;color:var(--m);font-size:11.5px}
+.nn{width:28px;height:28px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.hh .ok{margin-left:auto;color:#2e9d4f;font-weight:700;font-size:12px;visibility:hidden}.hc.done .ok{visibility:visible}
+.fl{display:block;font-size:12px;font-weight:600;color:var(--m);margin-top:10px}
+.sel{display:flex;gap:8px;margin-top:8px;font-size:13px;color:var(--m)}.sel.y{color:var(--t);font-weight:600}
+.plus{text-align:center;font-size:22px;font-weight:800;color:var(--o);margin:4px 0 0}
+.bsg{margin-top:10px}.bsg .dsc{margin-bottom:6px}
+.bl{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.bl::-webkit-scrollbar{display:none}
+.bc{flex:none;width:136px;border:2px solid var(--b);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.bc b{font-size:12px;line-height:1.25}.bc span{color:var(--o);font-weight:700;font-size:13px}
+.bc button{margin-top:auto;background:var(--o);color:#fff;border-radius:10px;padding:7px 4px;font-size:11px;font-weight:700}
+.go #gt{white-space:nowrap;margin-left:10px}
 </style>
 </head>
 <body>
@@ -119,7 +153,7 @@ const fee=v=>(REG.find(x=>x[0]===v)||[0,0])[1];
 const DL=()=>[...(on('comer_no_local')?[['Comer no local','🍽️',0,0]]:[]),...(on('retirada')?[['Retirada no balcão','🛍️',0,0]]:[]),...REG.filter(r=>act(0,r[2])).map(r=>[r[0],'🛵',r[1],1])];
 function isOpen(){const o=K.loja,s=o&&o.st;if(!s||s==='AUTOMATICO'||s==='MANUAL')return autoOpen();if(s==='ATIVADO')return true;if(s==='DESATIVADO')return false;return inWin(o,CFG.a,CFG.f)}
 let PALL=[];function setP(a){PALL=a;filterP()}
-function filterP(){P=PALL.filter(x=>act(0,x));const i=P.findIndex(x=>x.cat==='pizzas');if(SPECIAL&&i>=0)P.splice(i,0,SPECIAL)}
+function filterP(){P=PALL.filter(x=>act(0,x));const i=P.findIndex(x=>x.cat==='pizzas');if(SPECIAL&&i>=0&&P.filter(x=>x.cat==='pizzas'&&x.sizePrices).length>=2)P.splice(i,0,SPECIAL)}
 function buildCats(){const s=[];CATS=[];P.forEach(p=>{if(!s.includes(p.cat)){s.push(p.cat);if(!OFF[p.cat])CATS.push([p.cat,LAB[p.cat]||CL[p.cat]||p.cat])}});const ix=c=>{const i=ORD.indexOf(c[0]);return i<0?99:i};CATS.sort((a,b)=>ix(a)-ix(b));if(!CATS.some(c=>c[0]===C)&&CATS.length)C=CATS[0][0]}
 function csv(t){const r=[];let w=[],c='',q=0;for(let i=0;i<t.length;i++){const h=t[i];if(q){if(h==='"'){if(t[i+1]==='"'){c+='"';i++}else q=0}else c+=h}else if(h==='"')q=1;else if(h===','){w.push(c);c=''}else if(h==='\n'){w.push(c);r.push(w);w=[];c=''}else if(h!=='\r')c+=h}if(c||w.length){w.push(c);r.push(w)}return r}
 const gv=tab=>fetch('https://docs.google.com/spreadsheets/d/'+SID+'/gviz/tq?tqx=out:csv&sheet='+encodeURIComponent(tab)+'&_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(csv);
@@ -171,47 +205,162 @@ const DEF={lanches:335028,porcoes:335027,pastel:335026,bebidas:335025,pizzas:335
 function cats(){$('cats').innerHTML=CATS.map(c=>{const u=CI[c[0]]||(DEF[c[0]]?'https://www.socialcreator.com/srv/imgs/seccs/'+DEF[c[0]]+'_ico.png':''),e=(c[1].match(/^\S*[^\wÀ-ú\s]\S*/)||['🍽️'])[0];
  return `<button class="chip ${c[0]===C&&!Q?'on':''}" onclick="C='${c[0]}';Q='';$('q').value='';cats();list()">${u?`<img src="${esc(u)}" alt="" onerror="this.outerHTML='<span class=em>${e}</span>'">`:`<span class="em">${e}</span>`}<span>${esc(nm(c[1])||c[1])}</span></button>`}).join('')}
 function priceTxt(p){if(p.special)return 'Escolha 2 sabores';return p.sizePrices?`P ${R(p.price)} · G ${R(p.priceG)}`:R(p.price)}
+/* ===== LÓGICA DO ATIVO_2 no cardápio novo: subcategorias, quantidade no card, detalhe do produto, pizza 2 sabores, bebidas ===== */
+const GR={
+ pizzas:[['Pizzas','🍕 Pizza Salgada'],['Especiais','⭐ Especiais'],['Pizza Doce','🍫 Pizza Doce']],
+ pastel:[['Simples','🥟 Simples'],['Dois Sabores','⭐ Dois Sabores'],['Super Especial','⭐ Super Especial'],['Doce','🍫 Doce']],
+ bebidas:[['Águas','💧 Água'],['Refrigerante','🥤 Refrigerante'],['Cerveja','🍺 Cerveja']]};
+const BT={'Águas':'ÁGUA',Refrigerante:'REFRIGERANTES',Cerveja:'CERVEJAS'},BI={'Águas':'💧',Refrigerante:'🥤',Cerveja:'🍺'};
+const CATN={lanches:'🍔 Lanches',porcoes:'🍟 Porções',pastel:'🥟 Pastéis',bebidas:'🥤 Bebidas',pizzas:'🍕 Pizzas',cachorro:'🌭 Cachorrão'};
+const CSRCH={lanches:'lanches hamburguer',porcoes:'porcoes batata frita',pastel:'pastel pasteis',bebidas:'bebidas agua refrigerante cerveja',pizzas:'pizza pizzas',cachorro:'cachorro quente cachorrao'};
+const SGP={},CQ={};
+const gk=s=>pl(s).replace(/S$/,'');
+function grpOf(p){const g=GR[p.cat];if(!g)return '';const f=g.find(x=>gk(x[0])===gk(p.group));return f?f[0]:(p.cat==='bebidas'?'Refrigerante':g[0][0])}
+const pzIc=p=>{const g=grpOf(p);return g==='Especiais'?'⭐':g==='Pizza Doce'?'🍓':'🍕'};
+const pzLab=p=>p?pzIc(p)+' '+nm(p.name):'';
+const dispName=p=>p.cat==='pizzas'&&!p.special?'PIZZA '+pzLab(p):nm(p.name);
+const cqn=id=>Math.max(1,CQ[id]||1);
+function cqd(id,d){CQ[id]=Math.max(1,cqn(id)+d);document.querySelectorAll('[data-cq="'+id+'"]').forEach(e=>e.textContent=CQ[id])}
+function card(p,lab){
+ const two=p.special==='twoFlavors',id=p.id,
+  pr=two?'Monte sua combinação':(p.sizePrices||p.price>0?priceTxt(p):'Consulte'),
+  btn=two?'MONTAR PIZZA':(p.price>0||p.sizePrices?'ADICIONAR':'VER OPÇÕES'),
+  ic=p.cat==='bebidas'?(BI[grpOf(p)]||''):'';
+ return `<div class="row"><div class="tx">${lab?`<small class="cl">${esc(lab)}</small>`:''}<b>${ic?ic+' ':''}${esc(dispName(p))}</b>${p.desc?`<p>${esc(p.desc)}</p>`:''}<div class="pr">${pr}</div></div><div class="ca"><div class="pq"><button onclick="cqd('${id}',-1)" aria-label="Diminuir quantidade">−</button><b data-cq="${id}">${cqn(id)}</b><button onclick="cqd('${id}',1)" aria-label="Aumentar quantidade">+</button></div><button class="ad" onclick="addCard('${id}')">${btn}</button></div></div>`}
+const nz=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function srch(q){
+ const k=nz(q),m=P.filter(p=>nz([p.name,p.desc,p.cat,p.group,CSRCH[p.cat]||CL[p.cat]||'',...(p.ingredients||[])].join(' ')).includes(k));
+ if(!m.length)return '<div class="empty">🔎<br><b>Nenhum produto encontrado</b><br>Tente outro nome, sabor ou categoria.<br><button class="ad" style="margin-top:12px;padding:10px 16px" onclick="clrQ()">Ver cardápio completo</button></div>';
+ return `<h4>${m.length} ${m.length===1?'produto encontrado':'produtos encontrados'}</h4>`+m.map(p=>card(p,(CATN[p.cat]||CL[p.cat]||'Cardápio')+(p.group&&!p.special?' · '+p.group:''))).join('')}
+function clrQ(){Q='';$('q').value='';cats();list()}
 function list(){
-  const q=Q.trim().toLowerCase(),a=P.filter(p=>q?(nm(p.name)+' '+p.desc+' '+p.group).toLowerCase().includes(q):p.cat===C);
-  if(!a.length){$('list').innerHTML='<div class="empty">Nada encontrado 🍽️</div>';return}
-  let g=null,h='';
-  a.forEach(p=>{if(p.group&&p.group!==g){g=p.group;h+=`<h4>${esc(g)}</h4>`}
-    h+=`<div class="row" onclick="openP('${p.id}')"><div class="tx"><b>${esc(nm(p.name))}</b>${p.desc?`<p>${esc(p.desc)}</p>`:''}<div class="pr">${priceTxt(p)}</div></div><button class="add" aria-label="Adicionar">+</button></div>`});
-  $('list').innerHTML=h}
-function base(){const p=cur,s=O.size;
-  if(p.special){const a=P.find(x=>x.id===O.f1),b=P.find(x=>x.id===O.f2);return s==='P'?Math.max(a.price,b.price):Math.max(a.priceG,b.priceG)}
-  return p.sizePrices&&s==='G'?p.priceG:p.price}
-function unit(){let v=base();if(O.border)v+=10;Object.keys(O.ex).forEach(k=>v+=EX[k]);return v}
-function openP(id){cur=P.find(x=>x.id===id);const pz=P.filter(x=>x.cat==='pizzas'&&x.sizePrices);if(cur.special&&pz.length<2){toast('Indisponível no momento');return}
-  
-  O={size:'P',qty:1,rm:[],ex:{},border:0,obs:'',f1:pz[0].id,f2:pz[1].id};
-  let h=`<div class="sh-h"><h3>${esc(nm(cur.name))}</h3><button class="x" onclick="closeS()">×</button></div>${cur.desc?`<p class="dsc">${esc(cur.desc)}</p>`:''}`;
-  if(cur.sizePrices||cur.special)h+=`<div class="sec">TAMANHO</div>`+['P','G'].map(s=>`<label class="opt"><input type="radio" name="sz" ${s==='P'?'checked':''} onchange="O.size='${s}';tot()"> Pizza ${s}<small id="sz${s}"></small></label>`).join('');
-  if(cur.special)h+=`<div class="sec">SABORES</div><select onchange="O.f1=this.value;tot()">${pz.map(x=>`<option value="${x.id}">${esc(nm(x.name))}</option>`).join('')}</select><select onchange="O.f2=this.value;tot()">${pz.map((x,i)=>`<option value="${x.id}" ${i===1?'selected':''}>${esc(nm(x.name))}</option>`).join('')}</select>`;
-  if(cur.cat==='pizzas')h+=`<div class="sec">BORDA</div><label class="opt"><input type="checkbox" onchange="O.border=this.checked?1:0;tot()"> Borda recheada<small>+ R$ 10,00</small></label>`;
-  if(cur.ingredients&&cur.ingredients.length)h+=`<div class="sec">RETIRAR INGREDIENTES</div>`+cur.ingredients.map(i=>`<label class="opt"><input type="checkbox" onchange="tg(O.rm,'${i}',this.checked)"> Sem ${esc(i)}</label>`).join('');
-  if(['lanches','cachorro'].includes(cur.cat))h+=`<div class="sec">ADICIONAIS</div>`+Object.keys(EX).map(k=>`<label class="opt"><input type="checkbox" onchange="O.ex[${JSON.stringify(k).replace(/"/g,"'")}]?delete O.ex['${k}']:O.ex['${k}']=1;tot()"> ${k}<small>+ ${R(EX[k])}</small></label>`).join('');
-  h+=`<div class="sec">OBSERVAÇÃO</div><textarea rows="2" placeholder="Ex.: sem cebola, bem passado..." oninput="O.obs=this.value"></textarea><div class="sec">QUANTIDADE</div><div class="qty"><button onclick="O.qty=Math.max(1,O.qty-1);tot()">−</button><b id="qn">1</b><button onclick="O.qty++;tot()">+</button></div><button class="go" id="gb" onclick="addC()"><span>Adicionar</span><span id="gt"></span></button>`;
-  $('sh').innerHTML=h;$('ov').classList.add('on');tot()}
+ const q=Q.trim();
+ if(q){$('list').innerHTML=srch(q);return}
+ const g=GR[C];let a=P.filter(p=>p.cat===C&&!p.special),h='';
+ if(!a.length){$('list').innerHTML='<div class="empty">Nada encontrado 🍽️</div>';return}
+ if(g){
+  const s=g.some(x=>x[0]===SGP[C])?SGP[C]:g[0][0];SGP[C]=s;
+  h+=`<div class="subs">`+g.map(x=>`<button class="sb${x[0]===s?' on':''}" onclick="SGP['${C}']='${x[0]}';list()">${x[1]}</button>`).join('')+(C==='pizzas'&&P.some(x=>x.special)?`<button class="sb two" onclick="show2()">🍕 MONTA 2 SABORES</button>`:'')+`</div>`;
+  a=a.filter(p=>grpOf(p)===s);
+  if(C==='bebidas')h+=`<h4>${BI[s]} ${BT[s]}</h4>`;
+  if(!a.length)h+='<div class="empty">Nada por aqui ainda 🍽️</div>';
+  h+=a.map(p=>card(p)).join('')
+ }else{let gp=null;a.forEach(p=>{if(p.group&&p.group!==gp){gp=p.group;h+=`<h4>${esc(gp)}</h4>`}h+=card(p)})}
+ $('list').innerHTML=h}
+function addCard(id){const p=P.find(x=>x.id===id);if(!p)return;p.special?show2():show(id)}
+
+/* ---- valores configuráveis (aba Remoto); sem a linha, vale o padrão do ATIVO_2 ---- */
+const BP=()=>{const v=num(val('borda_preco'));return v>0?v:10};
+const BR=()=>{const l=(val('borda_recheios')||'').split(/[,;]/).map(s=>s.trim().toUpperCase()).filter(Boolean);return l.length?l:['CHEDDAR','CHOCOLATE','CATUPIRY']};
+const p2p=g=>g==='Especiais'?(num(val('pizza2_p_especial'))||45):(num(val('pizza2_p_comum'))||40);
+function bordaH(){return `<div class="sec">🍕 ESCOLHA A BORDA <small class="op">OPCIONAL</small></div><label class="opt"><input type="radio" name="bd" value="0" checked onchange="setBd(0)"> Sem borda<small>R$ 0,00</small></label><label class="opt"><input type="radio" name="bd" value="1" onchange="setBd(1)"> Borda recheada<small>+ ${R(BP())}</small></label><div id="brc" style="display:none"><p class="dsc" style="margin-top:8px">Escolha o recheio da borda:</p>${BR().map(n=>`<label class="opt"><input type="radio" name="rc" value="${esc(n)}" onchange="O.rech=this.value;tot()"> ${n==='CHOCOLATE'?'🍫':'🧀'} ${esc(n)}</label>`).join('')}</div>`}
+function setBd(v){O.borda=v?BP():0;if(!v){O.rech='';document.querySelectorAll('[name=rc]').forEach(e=>e.checked=false)}$('brc').style.display=v?'block':'none';tot()}
+function tgb(id){const e=$(id);if(e)e.classList.toggle('open')}
+function tx(e){e.checked?O.ex[e.value]=1:delete O.ex[e.value];tot()}
 function tg(a,v,on){const i=a.indexOf(v);on?i<0&&a.push(v):i>-1&&a.splice(i,1)}
-function tot(){$('qn').textContent=O.qty;$('gt').textContent=R(unit()*O.qty);
-  if(cur.sizePrices){$('szP').textContent=R(cur.price);$('szG').textContent=R(cur.priceG)}
-  if(cur.special){const a=P.find(x=>x.id===O.f1),b=P.find(x=>x.id===O.f2);$('szP').textContent=R(Math.max(a.price,b.price));$('szG').textContent=R(Math.max(a.priceG,b.priceG))}}
-function addC(){const d=[];
-  if(cur.special)d.push('Sabores: '+nm(P.find(x=>x.id===O.f1).name)+' + '+nm(P.find(x=>x.id===O.f2).name));
-  if(cur.sizePrices||cur.special)d.push('Tamanho: '+O.size);
-  if(O.border)d.push('Borda recheada');
-  O.rm.forEach(r=>d.push('Sem '+r));Object.keys(O.ex).forEach(k=>d.push('+ '+k));
-  if(O.obs.trim())d.push('Obs: '+O.obs.trim());
-  CART.push({name:nm(cur.name),d,u:unit(),q:O.qty});closeS();upd();toast('Adicionado ao carrinho ✓')}
+
+/* ---- produto (lanches, cachorrão, porções, pastéis, bebidas e pizzas P/G) ---- */
+function show(id){
+ const p=P.find(x=>x.id===id);if(!p)return;if(p.special)return show2();
+ cur=p;const ig=p.ingredients||[],ad=Object.keys(EX).filter(x=>!ig.includes(x)),pz=p.cat==='pizzas';
+ O={size:'',qty:cqn(id),rm:[],ex:{},borda:0,rech:'',obs:''};
+ let h=`<div class="sh-h"><h3>${esc(dispName(p))}</h3><button class="x" onclick="closeS()">×</button></div>${p.desc?`<p class="dsc">${esc(p.desc)}</p>`:''}<div class="pr" style="margin:0 0 4px">${p.sizePrices?priceTxt(p):(p.price>0?R(p.price):'Consulte')}</div>`;
+ if(p.sizePrices)h+=`<div class="sec">TAMANHO</div>`+['P','G'].map(s=>`<label class="opt"><input type="radio" name="sz" value="${s}" onchange="O.size=this.value;tot()"> Pizza ${s}<small>${R(s==='P'?p.price:p.priceG)}</small></label>`).join('');
+ if(pz)h+=bordaH()+'<div id="pzt" class="pzt"></div>';
+ if(ig.length)h+=`<button class="tgl" type="button" onclick="tgb('rmb')">− REMOVER INGREDIENTES <span>▼</span></button><div id="rmb" class="tbx"><p class="dsc">Escolha os ingredientes que deseja remover deste item.</p>${ig.map(i=>`<label class="opt"><input type="checkbox" value="${esc(i)}" onchange="tg(O.rm,this.value,this.checked)"> Remover ${esc(i)}</label>`).join('')}</div>`;
+ if(ig.length&&p.price>0&&ad.length)h+=`<button class="tgl" type="button" onclick="tgb('adb')">＋ ADICIONAR INGREDIENTES <span>▼</span></button><div id="adb" class="tbx"><p class="dsc">Escolha os ingredientes que deseja adicionar.</p>${ad.map(k=>`<label class="opt"><input type="checkbox" value="${esc(k)}" onchange="tx(this)"> Adicionar ${esc(k)}<small>+ ${R(EX[k])}</small></label>`).join('')}</div>`;
+ h+=`<div class="sec">QUANTIDADE</div><div class="qty"><button onclick="O.qty=Math.max(1,O.qty-1);tot()">−</button><b id="qn">1</b><button onclick="O.qty++;tot()">+</button></div><div class="sec">OBSERVAÇÃO</div><textarea rows="3" placeholder="Digite uma observação para este item..." oninput="O.obs=this.value"></textarea>`;
+ h+=(p.price>0||p.sizePrices)?`<button class="go" onclick="addC()"><span>ADICIONAR AO CARRINHO</span><span id="gt"></span></button>`:`<button class="go" style="opacity:.55" onclick="toast('Cadastre o preço/opções deste produto para adicionar ao carrinho.',1)"><span>OPÇÕES INDISPONÍVEIS</span></button>`;
+ $('sh').innerHTML=h;$('ov').classList.add('on');tot()}
+function base(){const p=cur;return p.sizePrices?(O.size==='G'?p.priceG:O.size==='P'?p.price:0):p.price}
+function base2(){const a=P.find(x=>x.id===O.f1),b=P.find(x=>x.id===O.f2);if(!O.size||!a||!b)return 0;return O.size==='P'?Math.max(p2p(grpOf(a)),p2p(grpOf(b))):Math.max(a.priceG||0,b.priceG||0)}
+const exT=()=>Object.keys(O.ex).reduce((s,k)=>s+(EX[k]||0),0);
+function unit(){return (cur.special?base2():base())+O.borda+exT()}
+function tot(){
+ const q=O.qty,b=cur.special?base2():base(),ex=exT(),u=b+O.borda+ex,L=q>1?' ('+q+'x)':'';
+ if($('qn'))$('qn').textContent=q;if($('gt'))$('gt').textContent=R(u*q);
+ const z=$('pzt');if(z)z.innerHTML=`<div class="sum"><span>${cur.special?'Pizza • 2 sabores':'Pizza'+L}</span><span>${R(b*q)}</span></div>`+(O.borda?`<div class="sum"><span>Borda${L}</span><span>${R(O.borda*q)}</span></div>`:'')+(ex?`<div class="sum"><span>Adicionais${L}</span><span>${R(ex*q)}</span></div>`:'')+`<div class="sum tot"><span>TOTAL</span><span>${R(u*q)}</span></div>`}
+function pushC(it){it.key=[it.id,it.size,JSON.stringify(it.add),it.rm.join(','),it.obs,it.s1,it.s2].join('|');const e=CART.find(x=>x.key===it.key);if(e)e.q+=it.q;else CART.push(it);upd()}
+function addC(){
+ const p=cur;
+ if(p.sizePrices&&!O.size)return toast('Escolha o tamanho da pizza: P ou G.',1);
+ if(p.cat==='pizzas'&&O.borda&&!O.rech)return toast('Escolha o recheio da borda.',1);
+ const add=Object.keys(EX).filter(k=>O.ex[k]).map(k=>({n:k,p:EX[k]}));if(O.borda)add.push({n:'Borda recheada — '+O.rech,p:O.borda});
+ const u=unit();if(!(u>0))return toast('Produto sem preço disponível.',1);
+ pushC({id:p.id,name:dispName(p),nome:nm(p.name),cat:p.cat,grp:grpOf(p),size:p.sizePrices?O.size:'',two:0,s1:'',s2:'',add,rm:O.rm.slice(),obs:O.obs.trim(),u,q:O.qty});
+ CQ[p.id]=1;closeS();toast('Adicionado ao carrinho ✓');list()}
+
+/* ---- pizza de 2 sabores: tamanho, uma categoria + sabor para cada metade, borda, observação ---- */
+const g2=()=>{const r={};GR.pizzas.forEach(x=>r[x[0]]=P.filter(p=>p.cat==='pizzas'&&!p.special&&p.sizePrices&&grpOf(p)===x[0]));return r};
+function hvH(s,p){return `<span class="tg">${s===1?'◐ METADE 1':'◑ METADE 2'}</span><b>${p?esc(nm(p.name)):'Escolha um sabor'}</b><small>${p?esc(grpOf(p)):'Aguardando seleção'}</small><span class="ic">${p?pzIc(p):'🍕'}</span>`}
+function show2(){
+ const G=g2();if(Object.values(G).reduce((s,a)=>s+a.length,0)<2){toast('Indisponível no momento',1);return}
+ cur={id:'pizza2sabores',cat:'pizzas',special:'twoFlavors',name:'PIZZA 2 SABORES'};
+ O={size:'',qty:cqn('pizza2sabores'),rm:[],ex:{},borda:0,rech:'',obs:'',f1:'',f2:''};
+ const cs='<option value="">Escolha uma categoria</option>'+GR.pizzas.map(x=>`<option value="${x[0]}">${({Pizzas:'🍕 PIZZA SALGADA',Especiais:'⭐ PIZZA ESPECIAIS','Pizza Doce':'🍓 PIZZA DOCE'})[x[0]]}</option>`).join('');
+ const half=s=>`<div class="hc" id="hc${s}"><div class="hh"><span class="nn">${s}</span><div><b>${s===1?'Primeira':'Segunda'} metade</b><small>${s===1?'Escolha a categoria e depois o sabor':'Escolha um sabor diferente'}</small></div><span class="ok">✓ OK</span></div><label class="fl">1. Categoria</label><select id="pc${s}" onchange="f2c(${s})">${cs}</select><label class="fl">2. Sabor</label><select id="pf${s}" disabled onchange="f2s(${s})"><option value="">Escolha a categoria primeiro</option></select><div class="sel" id="ps${s}"><span>○</span><span>Nenhum sabor escolhido</span></div></div>`;
+ $('sh').innerHTML=`<div class="sh-h"><h3>🍕 Monte sua Pizza P ou G</h3><button class="x" onclick="closeS()">×</button></div><p class="dsc">Escolha <b>1 sabor para cada metade</b> e crie sua combinação.</p><div class="sec">TAMANHO</div><label class="opt"><input type="radio" name="sz2" value="P" onchange="O.size='P';tot()"> Pizza P</label><label class="opt"><input type="radio" name="sz2" value="G" onchange="O.size='G';tot()"> Pizza G</label><div class="stp"><span id="st1" class="on"></span><span id="st2"></span></div><p class="dsc" id="stt" style="margin-top:6px">Comece escolhendo o primeiro sabor</p><div class="halves"><div id="hv1" class="hv">${hvH(1)}</div><div id="hv2" class="hv">${hvH(2)}</div></div>${half(1)}<div class="plus">+</div>${half(2)}<p class="dsc" style="margin-top:12px">🔒 <b>Combinação inteligente:</b> o sistema evita automaticamente repetir o mesmo sabor nas duas metades.</p><p class="dsc">💡 <b>Dica:</b> você pode misturar categorias. O mesmo sabor não pode ser escolhido nas duas metades.</p>${bordaH()}<div id="pzt" class="pzt"></div><div class="sec">📝 OBSERVAÇÃO</div><textarea rows="3" placeholder="Alguma observação para esta pizza?" oninput="O.obs=this.value"></textarea><button class="go" onclick="add2()"><span>🍕 ADICIONAR PIZZA AO CARRINHO</span><span id="gt"></span></button>`;
+ $('ov').classList.add('on');r2()}
+function r2(){
+ const G=g2();
+ [1,2].forEach(s=>{
+  const c=$('pc'+s),f=$('pf'+s),o=$('pf'+(s===1?2:1)),old=f.value,oid=o.value,l=G[c.value]||[];
+  f.innerHTML='<option value="">Escolha um sabor</option>'+l.filter(p=>p.id!==oid).map(p=>`<option value="${esc(p.id)}">${esc(pzLab(p))}</option>`).join('');
+  f.disabled=!c.value;if(old&&old!==oid&&l.some(p=>p.id===old))f.value=old;
+  const p=P.find(x=>x.id===f.value);O['f'+s]=p?p.id:'';
+  $('ps'+s).innerHTML=`<span>${p?'✓':'○'}</span><span>${p?esc(pzLab(p)):'Nenhum sabor escolhido'}</span>`;$('ps'+s).className='sel'+(p?' y':'');
+  $('hv'+s).innerHTML=hvH(s,p);$('hc'+s).classList.toggle('done',!!p)});
+ $('st2').className=O.f1?'on':'';
+ $('stt').textContent=!O.f1?'Comece escolhendo o primeiro sabor':!O.f2?'Agora escolha o segundo sabor':'Combinação pronta ✓';
+ tot()}
+function f2c(s){$('pf'+s).value='';r2()}
+function f2s(s){const t=$('pf'+s),o=$('pf'+(s===1?2:1));if(t.value&&o.value===t.value){t.value='';toast('⚠️ Escolha dois sabores diferentes.',1)}r2()}
+function add2(){
+ if(!O.size)return toast('Escolha o tamanho da pizza: P ou G.',1);
+ const a=P.find(x=>x.id===O.f1),b=P.find(x=>x.id===O.f2);
+ if(!a||!b)return toast('Escolha os dois sabores.',1);
+ if(a.id===b.id)return toast('⚠️ Não é possível escolher o mesmo sabor duas vezes.',1);
+ if(O.borda&&!O.rech)return toast('Escolha o recheio da borda.',1);
+ const add=O.borda?[{n:'Borda recheada — '+O.rech,p:O.borda}]:[];
+ pushC({id:'pizza2sabores',name:'PIZZA '+O.size+' — 2 SABORES',nome:'2 SABORES',cat:'pizzas',grp:'',size:O.size,two:1,s1:a.name,s2:b.name,add,rm:[],obs:O.obs.trim(),u:unit(),q:O.qty});
+ CQ.pizza2sabores=1;closeS();toast('Pizza de 2 sabores adicionada 🍕');list()}
+
+/* ---- carrinho: detalhes do item, mensagem do WhatsApp e sugestão de bebida ---- */
+function cdl(i){const d=[];if(i.two){d.push('1ª metade: '+nm(i.s1));d.push('2ª metade: '+nm(i.s2))}
+ if(i.size)d.push('Tamanho: Pizza '+i.size);
+ if(i.add.length)d.push('Adicionais: '+i.add.map(a=>a.n).join(', '));
+ if(i.rm.length)d.push('Remover: '+i.rm.join(', '));
+ if(i.obs)d.push('Obs.: '+i.obs);return d}
+const noEmo=s=>String(s||'').replace(/\p{Extended_Pictographic}|\u200d|\ufe0f/gu,'').replace(/\*/g,'').replace(/\s{2,}/g,' ').trim();
+const WL={lanches:'LANCHE',porcoes:'PORÇÃO',pastel:'PASTEL',bebidas:'BEBIDA',pizzas:'PIZZA',cachorro:'CACHORRÃO'},WI={lanches:'🍔',porcoes:'🍟',pastel:'🥐',bebidas:'🍹',cachorro:'🌭'};
+function wt(i){if(i.two)return '🍕PIZZA + 2 SABORES';
+ const ic=i.cat==='pizzas'?(i.grp==='Especiais'?'⭐':i.grp==='Pizza Doce'?'🍓':'🍕'):(WI[i.cat]||'');
+ return ic+(WL[i.cat]||noEmo(CL[i.cat]||'PRODUTO').toUpperCase())+' + '+noEmo(i.nome)}
+function wl(i){
+ let s='• '+i.q+'x *'+wt(i)+'* — '+R(i.u*i.q);
+ if(i.two)s+='\n   PIZZA '+noEmo(i.s1)+'\n   PIZZA '+noEmo(i.s2);
+ if(i.size&&i.cat==='pizzas')s+='\n    *Tamanho: Pizza '+i.size+'*';
+ if(i.add.length)s+='\n   ↳ Adicionais: '+i.add.map(a=>noEmo(a.n)).join(', ');
+ if(i.rm.length)s+='\n   ↳ Removidos: '+i.rm.map(noEmo).join(', ');
+ if(i.obs)s+='\n   ↳ Obs: '+noEmo(i.obs);
+ return s}
+function bebSug(){
+ if(!on('sugestao_bebida')||!CART.length||CART.every(i=>i.cat==='bebidas'))return '';
+ const ord={Refrigerante:0,'Águas':1,Cerveja:2},l=P.filter(p=>p.cat==='bebidas'&&p.price>0).map((p,i)=>({p,i})).sort((a,b)=>(ord[grpOf(a.p)]??9)-(ord[grpOf(b.p)]??9)||a.i-b.i).map(x=>x.p);
+ if(!l.length)return '';
+ return `<div class="bsg"><h4>🥤 ${CART.some(i=>i.cat==='bebidas')?'Quer mais alguma bebida?':'Que tal uma bebida?'}</h4><p class="dsc">Combine seu lanche com uma bebida gelada.</p><div class="bl">${l.map(p=>`<div class="bc"><b>${esc(nm(p.name))}</b><span>${R(p.price)}</span><button onclick="bebAdd('${p.id}')">+ ADICIONAR</button></div>`).join('')}</div></div>`}
+function bebAdd(id){const p=P.find(x=>x.id===id);if(!p)return;
+ try{const n=$('nome');if(n)localStorage.bk_nome=n.value}catch(e){}
+ pushC({id:p.id,name:dispName(p),nome:nm(p.name),cat:p.cat,grp:grpOf(p),size:'',two:0,s1:'',s2:'',add:[],rm:[],obs:'',u:p.price,q:1});
+ toast('Bebida adicionada 🥤');cart()}
 function closeS(){$('ov').classList.remove('on');setN(1)}
 function sub(){return CART.reduce((s,i)=>s+i.u*i.q,0)}
 function upd(){const n=CART.reduce((s,i)=>s+i.q,0);$('cn').textContent=n;$('cn').hidden=!n}
 function cart(){
   setN(2);if(!CART.length){$('sh').innerHTML='<div class="sh-h"><h3>Meu carrinho</h3><button class="x" onclick="closeS()">×</button></div><div class="empty">Seu carrinho está vazio 🛒</div><button class="go" onclick="goM()"><span>Ver cardápio</span><span>→</span></button>';$('ov').classList.add('on');return}
   let h=`<div class="sh-h"><h3>Meu carrinho</h3><button class="x" onclick="closeS()">×</button></div>`;
-  h+=CART.map((i,k)=>`<div class="ci"><div><b>${i.q}x ${esc(i.name)}</b><p>${esc(i.d.join('\n'))}</p><b style="color:var(--o);margin-top:4px">${R(i.u*i.q)}</b></div><div class="qty"><button onclick="cq(${k},-1)">−</button><button onclick="cq(${k},1)">+</button></div></div>`).join('');
-  h+=`<div class="sec">NOME</div><input class="f" id="nome" placeholder="Seu nome" value="${esc(localStorage.bk_nome||'')}" autocomplete="name">
+  h+=CART.map((i,k)=>`<div class="ci"><div><b>${i.q}x ${esc(i.name)}</b><p>${esc(cdl(i).join('\n'))}</p><b style="color:var(--o);margin-top:4px">${R(i.u*i.q)}</b></div><div class="qty"><button onclick="cq(${k},-1)">−</button><button onclick="cq(${k},1)">+</button></div></div>`).join('');
+  h+=bebSug()+`<div class="sec">NOME</div><input class="f" id="nome" placeholder="Seu nome" value="${esc(localStorage.bk_nome||'')}" autocomplete="name">
   <div class="sec">COMO RECEBER</div>
   ${DL().map(x=>`<label class="opt"><input type="radio" name="dl" value="${x[0]}" onchange="dlv()">${x[1]} ${x[3]?'Entrega — '+x[0]:x[0]}<small>${x[2]?R(x[2]):'Grátis'}</small></label>`).join('')}
   <div id="ad" style="display:none"><input class="f" id="end" placeholder="Rua / endereço"><input class="f" id="num" placeholder="Número"></div>
@@ -232,7 +381,7 @@ function send(){
   const f=fee(v)||0,e=f?$('end').value.trim():'',nu=f?$('num').value.trim():'';
   if(f&&(!e||!nu))return toast('Informe endereço e número');if(!pg)return toast('Escolha o pagamento');
   const total=sub()+f;localStorage.bk_nome=n;
-  let m=`*🍔 PEDIDO — LANCHONETE BARUKI*\n\n`+CART.map(i=>`*${i.q}x ${i.name}* — ${R(i.u*i.q)}`+(i.d.length?'\n   '+i.d.join('\n   '):'')).join('\n\n');
+  let m=`*🍔 PEDIDO — LANCHONETE BARUKI*\n\n`+CART.map(wl).join('\n\n');
   m+=`\n\n*Nome:* ${n}\n*Entrega:* ${f?'Entrega '+v+' ('+R(f)+')':v}`+(f?`\n*Endereço:* ${e}, ${nu}`:'')+`\n*Pagamento:* ${pg}`+(pg==='Dinheiro'&&$('tr').value.trim()?` (troco p/ ${$('tr').value.trim()})`:'')+`\n\n*TOTAL: ${R(total)}*`;
   try{const h=JSON.parse(localStorage.bk_h||'[]');h.unshift({t:Date.now(),total,items:CART.map(i=>i.q+'x '+i.name)});localStorage.bk_h=JSON.stringify(h.slice(0,15))}catch(x){}
   window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank');CART=[];upd();closeS()}
