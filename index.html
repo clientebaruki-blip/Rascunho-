@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minha Rádio</title>
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 0,#3b2a78,#120d2b 70%);color:#fff;font-family:system-ui,sans-serif}
+  main{box-sizing:border-box;width:min(92vw,400px);padding:28px 20px 34px;text-align:center;border-radius:28px;background:linear-gradient(160deg,#35296b,#1c1542);box-shadow:0 12px 0 #0c0822,0 30px 50px #0009,inset 0 2px 0 #ffffff33}
+  h1{margin:0 0 20px;font-size:2.3rem;text-shadow:0 1px 0 #c9b8ff,0 2px 0 #9d86e8,0 3px 0 #7358c4,0 4px 0 #523c99,0 10px 16px #000a}
+  .palco{perspective:600px;height:130px}
+  .disco{width:170px;height:170px;margin:-10px auto 0;border-radius:50%;transform:rotateX(52deg);background:radial-gradient(circle,#120d2b 0 5px,#ffb627 6px 32px,transparent 33px),repeating-radial-gradient(circle,#111 0 3px,#2b2b33 4px 5px);box-shadow:0 10px 0 #050309,0 24px 24px #000a}
+  .disco::after{content:"";display:block;height:100%;border-radius:50%;background:conic-gradient(transparent,#ffffff40,transparent 25%,transparent 50%,#ffffff30,transparent 75%);animation:girar 2s linear infinite paused}
+  .tocando .disco::after{animation-play-state:running}
+  @keyframes girar{to{transform:rotate(360deg)}}
+  canvas{width:100%;height:120px}
+  #agora{min-height:1.5em;font-size:1.15rem;overflow-wrap:anywhere}
+  #play{font:800 1.2rem system-ui,sans-serif;min-width:180px;padding:16px;border:0;border-radius:40px;background:linear-gradient(#ffd166,#ff9f1c);color:#2a1600;box-shadow:0 7px 0 #a85d00,0 14px 20px #0008;cursor:pointer}
+  #play:active{transform:translateY(5px);box-shadow:0 2px 0 #a85d00}
+</style>
+</head>
+<body>
+<main>
+  <h1>Minha Rádio</h1>
+  <div class="palco"><div class="disco"></div></div>
+  <canvas id="barras" width="720" height="240" aria-hidden="true"></canvas>
+  <p id="agora" aria-live="polite">Toque na tela para ouvir</p>
+  <button id="play">PLAY</button>
+  <audio id="audio" preload="none"></audio>
+</main>
+<script>
+// As músicas são lidas do repositório do GitHub: não precisa escrever nada aqui
+let musicas = [];
+const dono = location.hostname.split(".")[0];
+const repo = location.pathname.split("/")[1] || location.hostname;
+
+const audio = document.getElementById("audio");
+const agora = document.getElementById("agora");
+const play = document.getElementById("play");
+let atual = 0;
+let duracoes = [];
+let total = 0;
+
+// A posição vem do relógio: é como se a rádio nunca parasse
+function sincronizar() {
+  if (!total) return;
+  let t = (Date.now() / 1000) % total;
+  let i = 0;
+  while (t >= duracoes[i]) { t -= duracoes[i]; i++; }
+  carregar(i, t);
+}
+function carregar(i, inicio) {
+  atual = i;
+  audio.src = musicas[i].arquivo + "#t=" + inicio.toFixed(1);
+  agora.textContent = musicas[i].nome;
+}
+function tocar() { audio.play().catch(() => {}); }
+function ligar() { if (total) { sincronizar(); tocar(); } }
+
+play.onclick = () => audio.paused ? ligar() : audio.pause();
+audio.onplay = () => { play.textContent = "PAUSAR"; document.removeEventListener("click", iniciar); };
+audio.onpause = () => play.textContent = "PLAY";
+audio.onended = () => {
+  let i = atual;
+  do { i = (i + 1) % musicas.length; } while (!duracoes[i]);
+  carregar(i, 0);
+  tocar();
+};
+
+// Modo automático: tenta tocar ao abrir; se o navegador bloquear, começa no primeiro toque
+function iniciar(e) { if (e.target !== play) ligar(); }
+document.addEventListener("click", iniciar);
+
+// Mede a duração de cada música (arquivo que não existe conta como zero)
+agora.textContent = "Carregando...";
+fetch("https://api.github.com/repos/" + dono + "/" + repo + "/contents/")
+.then(r => { if (!r.ok) throw new Error(); return r.json(); })
+.then(arquivos => {
+  musicas = arquivos
+    .map(f => f.name)
+    .filter(n => /\.mp3$/i.test(n))
+    .sort()
+    .map(n => ({ nome: n.replace(/\.mp3$/i, ""), arquivo: encodeURIComponent(n) }));
+  return Promise.all(musicas.map(m => new Promise(ok => {
+  const a = new Audio();
+  a.preload = "metadata";
+  a.onloadedmetadata = () => ok(a.duration);
+  a.onerror = () => ok(0);
+  a.src = m.arquivo;
+  })));
+}).then(d => {
+  duracoes = d;
+  total = d.reduce((x, y) => x + y, 0);
+  if (!total) { agora.textContent = "Não achei os arquivos mp3"; return; }
+  ligar();
+}).catch(() => { agora.textContent = "Não consegui ler as músicas do GitHub"; });
+
+// Barras 3D que seguem o som (ligadas no primeiro toque)
+const tela = document.getElementById("barras").getContext("2d");
+let analisador, contexto;
+document.addEventListener("click", () => {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  if (contexto) { contexto.resume(); return; }
+  contexto = new AC();
+  contexto.resume().then(() => {
+    if (contexto.state !== "running") return;
+    analisador = contexto.createAnalyser();
+    analisador.fftSize = 64;
+    contexto.createMediaElementSource(audio).connect(analisador);
+    analisador.connect(contexto.destination);
+  });
+});
+function face(cor, pontos) {
+  tela.fillStyle = cor;
+  tela.beginPath();
+  pontos.forEach(p => tela.lineTo(p[0], p[1]));
+  tela.fill();
+}
+(function desenhar() {
+  const dados = new Uint8Array(32);
+  if (analisador) analisador.getByteFrequencyData(dados);
+  tela.clearRect(0, 0, 720, 240);
+  for (let i = 0; i < 16; i++) {
+    const x = 12 + i * 44, y = 230 - (8 + dados[i] * 0.78), cor = 260 + i * 10;
+    face("hsl(" + cor + " 90% 60%)", [[x,y],[x+28,y],[x+28,230],[x,230]]);
+    face("hsl(" + cor + " 90% 78%)", [[x,y],[x+10,y-10],[x+38,y-10],[x+28,y]]);
+    face("hsl(" + cor + " 70% 40%)", [[x+28,y],[x+38,y-10],[x+38,220],[x+28,230]]);
+  }
+  requestAnimationFrame(desenhar);
+})();
+audio.addEventListener("play", () => document.body.classList.add("tocando"));
+audio.addEventListener("pause", () => document.body.classList.remove("tocando"));
+</script>
+</body>
+</html>
